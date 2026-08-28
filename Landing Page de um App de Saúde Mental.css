@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MenteCalma — Saúde Mental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --clr-bg: #faf7f4;
+      --clr-surface: #ffffff;
+      --clr-primary: #6d3fa0;
+      --clr-primary-light: #9b6dd4;
+      --clr-accent: #d4527a;
+      --clr-accent-light: #f4a0bc;
+      --clr-text: #1e1128;
+      --clr-text-muted: #6b5f78;
+      --clr-border: #e8dff2;
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 1.5rem;
+      --shadow: 0 4px 32px rgba(109,63,160,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--clr-bg);
+      color: var(--clr-text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,247,244,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--clr-border);
+    }
+    .header__container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header__logo a {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--clr-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .header__logo span { color: var(--clr-accent); }
+    .nav__list { list-style: none; display: flex; gap: 2rem; align-items: center; }
+    .nav__link {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--clr-text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav__link:hover { color: var(--clr-primary); }
+    .nav__cta {
+      background: var(--clr-primary);
+      color: #fff !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav__cta:hover { background: var(--clr-primary-light); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 5rem 2rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(155,109,212,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,82,122,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero__container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero__content { animation: fadeUp 0.7s ease both; }
+    .hero__eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      background: rgba(212,82,122,0.08);
+      border: 1px solid rgba(212,82,122,0.2);
+      padding: 0.3rem 0.9rem;
+      border-radius: 2rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--clr-text);
+      margin-bottom: 1.25rem;
+    }
+    .hero__title em { font-style: italic; color: var(--clr-primary); }
+    .hero__subtitle {
+      font-size: 1.1rem;
+      color: var(--clr-text-muted);
+      max-width: 42ch;
+      margin-bottom: 2.25rem;
+      font-weight: 300;
+    }
+    .hero__actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--clr-primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.85rem 2rem;
+      border-radius: 3rem;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(109,63,160,0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hero__cta:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(109,63,160,0.35); }
+    .hero__link {
+      color: var(--clr-primary);
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .hero__link:hover { border-color: var(--clr-primary); }
+    .hero__image {
+      animation: fadeIn 0.9s 0.2s ease both;
+      display: flex;
+      justify-content: center;
+    }
+    .hero__image svg { max-width: 480px; width: 100%; }
+
+    /* BENEFITS */
+    .benefits {
+      padding: 6rem 2rem;
+      background: var(--clr-surface);
+    }
+    .benefits__container { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clr-primary-light);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .section-title em { font-style: italic; color: var(--clr-accent); }
+    .benefits__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .benefit-card {
+      background: var(--clr-bg);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clr-primary), var(--clr-accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .benefit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--clr-primary-light); }
+    .benefit-card:hover::before { transform: scaleX(1); }
+    .benefit-card__icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.4rem;
+    }
+    .benefit-card__icon--purple { background: rgba(109,63,160,0.1); }
+    .benefit-card__icon--pink { background: rgba(212,82,122,0.1); }
+    .benefit-card__icon--teal { background: rgba(56,178,172,0.1); }
+    .benefit-card__title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+    .benefit-card__description { font-size: 0.95rem; color: var(--clr-text-muted); line-height: 1.65; }
+
+    /* HOW IT WORKS */
+    .how-it-works {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, #f5eeff 0%, #fdeef5 100%);
+    }
+    .how-it-works__container { max-width: 1100px; margin: 0 auto; }
+    .how-it-works__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .how-it-works__steps { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+    .how-it-works__step {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--clr-border);
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .how-it-works__step:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+    .step__number {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--clr-primary);
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step__content { display: flex; flex-direction: column; gap: 0.25rem; }
+    .step__title { font-weight: 500; font-size: 1rem; }
+    .step__description { font-size: 0.9rem; color: var(--clr-text-muted); }
+    .how-it-works__visual { display: flex; justify-content: center; }
+    .phone-mockup {
+      width: 220px;
+      background: #fff;
+      border-radius: 2.5rem;
+      border: 6px solid var(--clr-text);
+      box-shadow: 0 24px 64px rgba(30,17,40,0.18);
+      overflow: hidden;
+    }
+    .phone-mockup__notch {
+      width: 80px; height: 22px;
+      background: var(--clr-text);
+      border-radius: 0 0 1rem 1rem;
+      margin: 0 auto;
+    }
+    .phone-mockup__screen {
+      padding: 1rem;
+      min-height: 400px;
+      background: linear-gradient(160deg, #f5eeff, #fdeef5);
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .mockup-card {
+      background: #fff;
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--clr-border);
+    }
+    .mockup-card__label { font-weight: 500; color: var(--clr-primary); margin-bottom: 0.35rem; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--font-body); }
+    .mockup-mood { display: flex; gap: 0.4rem; }
+    .mood-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+    .mood-dot--active { outline: 2px solid var(--clr-primary); outline-offset: 2px; }
+    .mockup-bar { height: 6px; border-radius: 3px; background: var(--clr-border); overflow: hidden; margin-top: 0.4rem; }
+    .mockup-bar__fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--clr-primary), var(--clr-accent)); }
+
+    /* CTA SECTION */
+    .cta-section {
+      padding: 6rem 2rem;
+      background: var(--clr-surface);
+      text-align: center;
+    }
+    .cta-section__container { max-width: 600px; margin: 0 auto; }
+    .cta-section__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .cta-section__subtitle { color: var(--clr-text-muted); margin-bottom: 2rem; font-size: 1.05rem; }
+    .cta-section__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-accent));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 1rem 2.5rem;
+      border-radius: 3rem;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 28px rgba(109,63,160,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-section__btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(109,63,160,0.38); }
+
+    /* FOOTER */
+    .footer {
+      background: var(--clr-text);
+      color: rgba(255,255,255,0.55);
+      padding: 2.5rem 2rem;
+    }
+    .footer__container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer__logo { font-family: var(--font-display); font-size: 1.2rem; color: #fff; }
+    .footer__logo span { color: var(--clr-accent-light); }
+    .footer__text { font-size: 0.85rem; }
+    .footer__links { display: flex; gap: 1.5rem; }
+    .footer__link { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer__link:hover { color: #fff; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero__container,
+      .how-it-works__grid { grid-template-columns: 1fr; }
+      .hero__image { order: -1; }
+      .benefits__grid { grid-template-columns: 1fr; }
+      .nav__list { gap: 1rem; }
+      .footer__container { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__container">
+      <div class="header__logo">
+        <a href="#">Mente<span>Calma</span></a>
+      </div>
+      <nav class="header__nav" aria-label="Menu principal">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#beneficios" class="nav__link">Benefícios</a></li>
+          <li class="nav__item"><a href="#como-funciona" class="nav__link">Como Funciona</a></li>
+          <li class="nav__item"><a href="#contato" class="nav__link nav__cta">Começar grátis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__container">
+        <div class="hero__content">
+          <span class="hero__eyebrow">Saúde mental acessível</span>
+          <h1 class="hero__title">
+            Cuide da sua mente com <em>carinho</em> todos os dias
+          </h1>
+          <p class="hero__subtitle">
+            Um aplicativo simples e acessível para acompanhar seu bem-estar emocional e construir hábitos saudáveis.
+          </p>
+          <div class="hero__actions">
+            <a href="#" class="hero__cta">Começar agora →</a>
+            <a href="#como-funciona" class="hero__link">Ver como funciona</a>
+          </div>
+        </div>
+
+        <div class="hero__image" aria-hidden="true">
+          <svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" role="img">
+            <title>Ilustração de cérebro</title>
+            <desc>Cérebro estilizado com tons de lilás e rosa</desc>
+            <defs>
+              <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#f0e6ff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#fce4f0;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="brainLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#c084fc" />
+                <stop offset="100%" style="stop-color:#a855f7" />
+              </linearGradient>
+              <linearGradient id="brainRight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e879a0" />
+                <stop offset="100%" style="stop-color:#c026d3" />
+              </linearGradient>
+            </defs>
+            <rect width="680" height="420" fill="url(#bgGrad)" rx="20"/>
+            <path d="M 210 195 C 180 140, 160 100, 195 70 C 225 45, 265 50, 285 75 C 300 92, 302 108, 298 125 C 310 118, 325 115, 338 120 C 340 160, 338 175, 340 195 Z" fill="url(#brainLeft)" stroke="#7c3aed" stroke-width="1.5"/>
+            <path d="M 215 85 C 230 72, 260 68, 275 82" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 200 110 C 220 95, 255 90, 278 100" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 205 135 C 228 120, 262 118, 285 128" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 212 160 C 235 148, 268 145, 292 155" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 210 195 C 185 200, 165 215, 168 245 C 170 268, 185 285, 205 290 C 220 295, 240 292, 255 285 C 265 278, 272 268, 275 255 C 278 240, 275 225, 270 215 C 265 205, 250 198, 240 196 Z" fill="url(#brainLeft)" stroke="#7c3aed" stroke-width="1.5"/>
+            <path d="M 190 225 C 215 215, 248 218, 265 230" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 185 255 C 210 245, 245 248, 268 260" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 470 195 C 500 140, 520 100, 485 70 C 455 45, 415 50, 395 75 C 380 92, 378 108, 382 125 C 370 118, 355 115, 342 120 C 340 160, 342 175, 340 195 Z" fill="url(#brainRight)" stroke="#9d174d" stroke-width="1.5"/>
+            <path d="M 465 85 C 450 72, 420 68, 405 82" fill="none" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 480 110 C 460 95, 425 90, 402 100" fill="none" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 475 135 C 452 120, 418 118, 395 128" fill="none" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 468 160 C 445 148, 412 145, 388 155" fill="none" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 470 195 C 495 200, 515 215, 512 245 C 510 268, 495 285, 475 290 C 460 295, 440 292, 425 285 C 415 278, 408 268, 405 255 C 402 240, 405 225, 410 215 C 415 205, 430 198, 440 196 Z" fill="url(#brainRight)" stroke="#9d174d" stroke-width="1.5"/>
+            <path d="M 490 225 C 465 215, 432 218, 415 230" fill="none" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 495 255 C 470 245, 435 248, 412 260" fill="none" stroke="#9d174d" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 340 120 C 340 140, 340 165, 340 195" stroke="#6b21a8" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="340" cy="320" rx="60" ry="32" fill="#f9a8d4" stroke="#be185d" stroke-width="1.5"/>
+            <path d="M 300 320 C 315 310, 330 312, 340 320 C 350 328, 365 330, 380 320" fill="none" stroke="#be185d" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M 300 320 C 315 328, 330 326, 340 320 C 350 314, 365 316, 380 320" fill="none" stroke="#be185d" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="328" y="290" width="24" height="30" rx="8" fill="#f0abfc" stroke="#86198f" stroke-width="1.5"/>
+            <circle cx="230" cy="100" r="5" fill="white" opacity="0.5"/>
+            <circle cx="250" cy="85" r="3" fill="white" opacity="0.4"/>
+            <circle cx="450" cy="100" r="5" fill="white" opacity="0.5"/>
+            <circle cx="430" cy="85" r="3" fill="white" opacity="0.4"/>
+            <circle cx="155" cy="160" r="4" fill="#a855f7" opacity="0.5"/>
+            <circle cx="140" cy="200" r="3" fill="#c084fc" opacity="0.4"/>
+            <circle cx="525" cy="155" r="4" fill="#e879a0" opacity="0.5"/>
+            <circle cx="540" cy="200" r="3" fill="#f472b6" opacity="0.4"/>
+            <circle cx="310" cy="55" r="5" fill="#a855f7" opacity="0.4"/>
+            <circle cx="370" cy="50" r="4" fill="#e879a0" opacity="0.4"/>
+            <text x="340" y="385" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#6b21a8" font-style="italic" opacity="0.75">saúde mental começa na mente</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="beneficios" class="benefits">
+      <div class="benefits__container">
+        <header class="section-header">
+          <p class="section-eyebrow">O que você ganha</p>
+          <h2 class="section-title">Benefícios para <em>você</em></h2>
+        </header>
+        <div class="benefits__grid">
+          <article class="benefit-card">
+            <div class="benefit-card__icon benefit-card__icon--purple">🧘</div>
+            <h3 class="benefit-card__title">Acompanhamento diário</h3>
+            <p class="benefit-card__description">Registre seu humor e emoções de forma rápida e prática. Pequenos registros constroem grandes insights.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-card__icon benefit-card__icon--pink">🌬️</div>
+            <h3 class="benefit-card__title">Conteúdo guiado</h3>
+            <p class="benefit-card__description">Exercícios de respiração, meditação e mindfulness selecionados para o seu momento emocional.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-card__icon benefit-card__icon--teal">📊</div>
+            <h3 class="benefit-card__title">Relatórios inteligentes</h3>
+            <p class="benefit-card__description">Visualize padrões emocionais e evolua com autoconhecimento baseado nos seus próprios dados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="como-funciona" class="how-it-works">
+      <div class="how-it-works__container">
+        <div class="how-it-works__grid">
+          <div>
+            <header class="section-header" style="text-align:left; margin-bottom:2rem;">
+              <p class="section-eyebrow">Simples assim</p>
+              <h2 class="section-title">Como funciona</h2>
+            </header>
+            <ol class="how-it-works__steps">
+              <li class="how-it-works__step">
+                <span class="step__number">1</span>
+                <div class="step__content">
+                  <span class="step__title">Crie sua conta</span>
+                  <span class="step__description">Cadastro rápido em menos de 2 minutos, sem burocracia.</span>
+                </div>
+              </li>
+              <li class="how-it-works__step">
+                <span class="step__number">2</span>
+                <div class="step__content">
+                  <span class="step__title">Registre seu humor</span>
+                  <span class="step__description">Marque como você está se sentindo a cada dia — leva só segundos.</span>
+                </div>
+              </li>
+              <li class="how-it-works__step">
+                <span class="step__number">3</span>
+                <div class="step__content">
+                  <span class="step__title">Acompanhe sua evolução</span>
+                  <span class="step__description">Receba relatórios e recomendações personalizadas com base nos seus registros.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="how-it-works__visual" aria-hidden="true">
+            <div class="phone-mockup">
+              <div class="phone-mockup__notch"></div>
+              <div class="phone-mockup__screen">
+                <div class="mockup-card">
+                  <div class="mockup-card__label">Como você está hoje?</div>
+                  <div class="mockup-mood">
+                    <div class="mood-dot" style="background:#fde68a;">😔</div>
+                    <div class="mood-dot" style="background:#fed7aa;">😐</div>
+                    <div class="mood-dot mood-dot--active" style="background:#bbf7d0;">🙂</div>
+                    <div class="mood-dot" style="background:#bfdbfe;">😊</div>
+                    <div class="mood-dot" style="background:#e9d5ff;">😄</div>
+                  </div>
+                </div>
+                <div class="mockup-card">
+                  <div class="mockup-card__label">Bem-estar da semana</div>
+                  <div style="display:flex;gap:4px;align-items:flex-end;height:40px;margin-top:6px;">
+                    <div style="flex:1;background:rgba(109,63,160,0.15);border-radius:3px;height:50%;"></div>
+                    <div style="flex:1;background:rgba(109,63,160,0.25);border-radius:3px;height:65%;"></div>
+                    <div style="flex:1;background:rgba(109,63,160,0.4);border-radius:3px;height:80%;"></div>
+                    <div style="flex:1;background:rgba(109,63,160,0.6);border-radius:3px;height:70%;"></div>
+                    <div style="flex:1;background:#6d3fa0;border-radius:3px;height:90%;"></div>
+                    <div style="flex:1;background:rgba(109,63,160,0.3);border-radius:3px;height:60%;"></div>
+                    <div style="flex:1;background:rgba(109,63,160,0.5);border-radius:3px;height:75%;"></div>
+                  </div>
+                </div>
+                <div class="mockup-card">
+                  <div class="mockup-card__label">Exercício de hoje</div>
+                  <div style="font-size:0.68rem;color:#6b5f78;margin-top:2px;">Respiração 4-7-8 · 5 min</div>
+                  <div class="mockup-bar" style="margin-top:6px;"><div class="mockup-bar__fill" style="width:60%;"></div></div>
+                </div>
+                <div class="mockup-card">
+                  <div class="mockup-card__label">Sequência</div>
+                  <div style="font-size:0.9rem;font-weight:500;color:#6d3fa0;margin-top:2px;">🔥 7 dias seguidos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="cta-section__container">
+        <h2 class="cta-section__title">Comece hoje, de graça</h2>
+        <p class="cta-section__subtitle">Sua jornada de bem-estar começa com um único passo. Sem cartão de crédito.</p>
+        <a href="#" class="cta-section__btn">Criar minha conta →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contato" class="footer">
+    <div class="footer__container">
+      <div class="footer__logo">Mente<span>Calma</span></div>
+      <p class="footer__text">© 2026 MenteCalma. Todos os direitos reservados.</p>
+      <nav class="footer__links" aria-label="Links do rodapé">
+        <a href="#" class="footer__link">Privacidade</a>
+        <a href="#" class="footer__link">Termos</a>
+        <a href="#" class="footer__link">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
